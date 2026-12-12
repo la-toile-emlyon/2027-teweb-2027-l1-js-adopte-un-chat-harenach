@@ -63,30 +63,32 @@ function createCard(cat) {
 
   cardButton.classList.add("card-button");
   cardButton.textContent = "Adopter";
-  cardButton.addEventListener("click", (event) => {
-    event.preventDefault;
-    cardButton.isAdopted = true;
+  cardButton.addEventListener("click", () => {
+    cat.isAdopted = true;
     cardButton.textContent = "Adopté ✓";
     cardButton.disabled = true;
+    updateAdoptedCount();
   })
   cardBody.appendChild(cardButton);
 
   return card;
 }
+// cardsContainer.appendChild(createCard(cats[0]));
+
 
 cats.forEach((cat) => {
   cardsContainer.appendChild(createCard(cat));
 })
 
+updateAdoptedCount();
+
+
 function updateAdoptedCount() {
-  const adoptedCats = cats.filter((cat) => cat.isAdopted);
+  const adoptedCats = cats.filter((cat) => cat.isAdopted === true);
   const count = adoptedCats.length;
-  if (count < 2) {
-    adoptedCount.textContent = `${count} chat adopté`;
-} else {
-    adoptedCount.textContent = `${count} chats adoptés`;
-}
+
+  adoptedCount.textContent = `${count} chat${count >= 2 ? "s" : ""} adopté${count >= 2 ? "s" : ""}`;
 }
 
 
-// cardsContainer.appendChild(createCard(cats[0]));
+
